@@ -49,6 +49,17 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NotificationService.API", "src\Services\NotificationService\NotificationService.API\NotificationService.API.csproj", "{88888888-8888-8888-8888-888888888884}"
 EndProject
 
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ReportService", "ReportService", "{99999999-9999-9999-9999-999999999999}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService.Domain", "src\Services\ReportService\ReportService.Domain\ReportService.Domain.csproj", "{AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService.Application", "src\Services\ReportService\ReportService.Application\ReportService.Application.csproj", "{BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService.Infrastructure", "src\Services\ReportService\ReportService.Infrastructure\ReportService.Infrastructure.csproj", "{CCCCCCCC-CCCC-CCCC-CCCC-CCCCCCCCCCCC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService.API", "src\Services\ReportService\ReportService.API\ReportService.API.csproj", "{DDDDDDDD-DDDD-DDDD-DDDD-DDDDDDDDDDDD}"
+EndProject
+
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -80,5 +91,9 @@ Global
 		{88888888-8888-8888-8888-888888888882} = {77777777-7777-7777-7777-777777777777}
 		{88888888-8888-8888-8888-888888888883} = {77777777-7777-7777-7777-777777777777}
 		{88888888-8888-8888-8888-888888888884} = {77777777-7777-7777-7777-777777777777}
+		{AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA} = {99999999-9999-9999-9999-999999999999}
+		{BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB} = {99999999-9999-9999-9999-999999999999}
+		{CCCCCCCC-CCCC-CCCC-CCCC-CCCCCCCCCCCC} = {99999999-9999-9999-9999-999999999999}
+		{DDDDDDDD-DDDD-DDDD-DDDD-DDDDDDDDDDDD} = {99999999-9999-9999-9999-999999999999}
 	EndGlobalSection
 EndGlobal

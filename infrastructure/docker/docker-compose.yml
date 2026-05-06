@@ -153,6 +153,28 @@ services:
     networks:
       - microservices-net
 
+  report-service:
+    build:
+      context: ../../backend
+      dockerfile: src/Services/ReportService/ReportService.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__ReportDb=Host=postgres;Port=5432;Database=report_db;Username=postgres;Password=postgres
+      - Jwt__SecretKey=CHANGE_THIS_TO_A_SECURE_256_BIT_SECRET_KEY_IN_PRODUCTION!
+      - Jwt__Issuer=auth-service
+      - Jwt__Audience=microservices-template
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Username=guest
+      - RabbitMQ__Password=guest
+      - Seq__ServerUrl=http://seq:5341
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - microservices-net
+
   frontend:
     build:
       context: ../../frontend

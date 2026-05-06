@@ -50,8 +50,22 @@ public class AuthController(IMediator mediator) : ControllerBase
         return Ok(result);
     }
 
+    [HttpPost("change-password")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request, CancellationToken ct)
+    {
+        var userId = Guid.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+        await mediator.Send(new ChangePasswordCommand(userId, request.CurrentPassword, request.NewPassword), ct);
+        return Ok(new { message = "Password updated successfully." });
+    }
+
     [HttpGet("admin/dashboard")]
     [Authorize(Policy = "AdminOnly")]
     public IActionResult AdminDashboard() =>
         Ok(new { message = "Admin access granted.", timestamp = DateTime.UtcNow });
 }
+
+public record ChangePasswordRequest(string CurrentPassword, string NewPassword);

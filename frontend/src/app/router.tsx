@@ -6,6 +6,9 @@ import { RegisterPage } from '@pages/RegisterPage';
 import { DashboardPage } from '@pages/DashboardPage';
 import { UsersPage } from '@pages/UsersPage';
 import { NotificationsPage } from '@pages/NotificationsPage';
+import { ReportsPage } from '@pages/ReportsPage';
+import { AdminPage } from '@pages/AdminPage';
+import { SettingsPage } from '@pages/SettingsPage';
 
 export const router = createBrowserRouter([
   {
@@ -23,8 +26,15 @@ export const router = createBrowserRouter([
         element: <Layout />,
         children: [
           { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/reports', element: <ReportsPage /> },
           { path: '/users', element: <UsersPage /> },
           { path: '/notifications', element: <NotificationsPage /> },
+          { path: '/settings', element: <SettingsPage /> },
+          {
+            path: '/admin',
+            element: <ProtectedRoute requiredRole="Admin" />,
+            children: [{ index: true, element: <AdminPage /> }],
+          },
         ],
       },
     ],
