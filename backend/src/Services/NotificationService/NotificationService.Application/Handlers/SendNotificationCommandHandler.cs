@@ -17,7 +17,6 @@ public class SendNotificationCommandHandler(
 
         try
         {
-            // Plug in real email/push/SMS provider here (SendGrid, Firebase, Twilio, etc.)
             await SimulateSendAsync(notification, ct);
             notification.MarkAsSent();
             logger.LogInformation("Notification {Id} sent to user {UserId}", notification.Id, request.UserId);
@@ -34,7 +33,6 @@ public class SendNotificationCommandHandler(
 
     private static Task SimulateSendAsync(Notification notification, CancellationToken ct)
     {
-        // Replace with actual provider: SendGrid, Firebase, Twilio, etc.
         return Task.Delay(10, ct);
     }
 }

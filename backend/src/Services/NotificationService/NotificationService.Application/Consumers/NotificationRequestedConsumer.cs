@@ -7,10 +7,6 @@ using Shared.Contracts.Events;
 
 namespace NotificationService.Application.Consumers;
 
-/// <summary>
-/// Handles explicit notification requests from any other service.
-/// Other services publish NotificationRequestedEvent, this consumer processes it.
-/// </summary>
 public class NotificationRequestedConsumer(
     IMediator mediator,
     ILogger<NotificationRequestedConsumer> logger

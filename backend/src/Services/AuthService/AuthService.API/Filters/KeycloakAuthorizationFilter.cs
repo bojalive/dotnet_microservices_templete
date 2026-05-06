@@ -4,10 +4,6 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace AuthService.API.Filters;
 
-/// <summary>
-/// Auth filter for Keycloak realm_access roles. Use on controllers/actions
-/// when Keycloak is the identity provider and roles live in realm_access claim.
-/// </summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public class RequireKeycloakRoleAttribute(params string[] roles) : Attribute, IAuthorizationFilter
 {

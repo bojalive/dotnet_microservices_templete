@@ -7,11 +7,6 @@ using Shared.Contracts.Events;
 
 namespace NotificationService.Application.Consumers;
 
-/// <summary>
-/// Subscribes to UserRegisteredEvent. Automatically sends a welcome email
-/// when a new user registers. This is the pub/sub integration point:
-/// AuthService publishes → NotificationService consumes.
-/// </summary>
 public class UserRegisteredConsumer(
     IMediator mediator,
     ILogger<UserRegisteredConsumer> logger

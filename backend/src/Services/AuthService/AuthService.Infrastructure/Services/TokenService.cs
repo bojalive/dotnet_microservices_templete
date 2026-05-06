@@ -49,7 +49,6 @@ public class TokenService(IConfiguration configuration) : ITokenService
     public DateTime GetAccessTokenExpiry() =>
         DateTime.UtcNow.AddMinutes(double.Parse(configuration["Jwt:ExpiryMinutes"] ?? "60"));
 
-    // Extend with Redis/DB-backed refresh token storage for production
     public bool ValidateRefreshToken(string refreshToken, out Guid userId)
     {
         userId = Guid.Empty;

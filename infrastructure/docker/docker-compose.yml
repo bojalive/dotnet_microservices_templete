@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # ─── Datastores ─────────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
     environment:
@@ -20,7 +19,6 @@ services:
     networks:
       - microservices-net
 
-  # ─── Messaging ──────────────────────────────────────────────────────────────
   rabbitmq:
     image: rabbitmq:3-management-alpine
     environment:
@@ -28,7 +26,7 @@ services:
       RABBITMQ_DEFAULT_PASS: guest
     ports:
       - "5672:5672"
-      - "15672:15672"    # Management UI: http://localhost:15672
+      - "15672:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     healthcheck:
@@ -39,7 +37,6 @@ services:
     networks:
       - microservices-net
 
-  # ─── Identity Provider ──────────────────────────────────────────────────────
   keycloak:
     image: quay.io/keycloak/keycloak:24.0
     command: start-dev
@@ -51,27 +48,25 @@ services:
       KC_DB_USERNAME: postgres
       KC_DB_PASSWORD: postgres
     ports:
-      - "8080:8080"    # Admin console: http://localhost:8080/admin
+      - "8080:8080"
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - microservices-net
 
-  # ─── Logging ────────────────────────────────────────────────────────────────
   seq:
     image: datalust/seq:latest
     environment:
       ACCEPT_EULA: Y
     ports:
-      - "5341:5341"    # Ingestion
-      - "8081:80"      # UI: http://localhost:8081
+      - "5341:5341"
+      - "8081:80"
     volumes:
       - seq_data:/data
     networks:
       - microservices-net
 
-  # ─── API Gateway ────────────────────────────────────────────────────────────
   api-gateway:
     build:
       context: ../../backend
@@ -91,7 +86,6 @@ services:
     networks:
       - microservices-net
 
-  # ─── Microservices ───────────────────────────────────────────────────────────
   auth-service:
     build:
       context: ../../backend
@@ -159,7 +153,6 @@ services:
     networks:
       - microservices-net
 
-  # ─── Frontend ───────────────────────────────────────────────────────────────
   frontend:
     build:
       context: ../../frontend
