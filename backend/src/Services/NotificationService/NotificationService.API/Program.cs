@@ -40,7 +40,6 @@ builder.Services.AddAuthorization();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
-// Register MassTransit with both consumers (UserRegistered + NotificationRequested)
 builder.Services.AddSharedInfrastructure(builder.Configuration,
     ApplicationExtensions.ConfigureConsumers);
 

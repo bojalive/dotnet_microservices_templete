@@ -39,7 +39,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.CreatedAt)
             .IsRequired();
 
-        // DomainEvents are not persisted to the DB
         builder.Ignore(u => u.DomainEvents);
     }
 }

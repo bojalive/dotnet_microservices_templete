@@ -17,7 +17,6 @@ public static class ApplicationExtensions
         return services;
     }
 
-    // Called from Program.cs when registering MassTransit consumers
     public static void ConfigureConsumers(MassTransit.IBusRegistrationConfigurator config)
     {
         config.AddConsumer<UserRegisteredConsumer>();

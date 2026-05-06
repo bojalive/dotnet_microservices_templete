@@ -18,7 +18,7 @@ public class UserProfile : AggregateRoot
     {
         var profile = new UserProfile
         {
-            Id = authUserId,  // Mirrors the auth user ID for cross-service correlation
+            Id = authUserId,
             Email = email,
             FirstName = firstName,
             LastName = lastName

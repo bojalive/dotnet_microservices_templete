@@ -6,11 +6,6 @@ using UserService.Domain.Repositories;
 
 namespace UserService.Application.Consumers;
 
-/// <summary>
-/// Subscribes to UserRegisteredEvent published by AuthService.
-/// Creates a matching user profile in the UserService database.
-/// This is the pub/sub integration point between AuthService → UserService.
-/// </summary>
 public class UserRegisteredConsumer(
     IUserProfileRepository repository,
     ILogger<UserRegisteredConsumer> logger
